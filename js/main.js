@@ -1,4 +1,4 @@
-/* Hem Kamli — cinematic 3D portfolio */
+/* Hem Kamli - cinematic 3D portfolio */
 (() => {
   const html = document.documentElement;
   const $ = (s, c = document) => c.querySelector(s);
@@ -303,7 +303,7 @@
     panels.forEach((_, i) => { if (i) projTl.to(st, { a: -i * STEP, duration: 1, ease: 'power2.inOut' }).to(st, { a: -i * STEP, duration: .7 }); });
     gsap.from('.ring-stage', { y: 220, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#projects', start: 'top bottom', end: 'top top', scrub: 1 } });
 
-    /* ===== LIVE BUILDS: horizontal cover-flow — cards turn to face you as they reach the centre ===== */
+    /* ===== LIVE BUILDS: horizontal cover-flow - cards turn to face you as they reach the centre ===== */
     const track = $('.builds-track');
     const builds = $$('.build');
     const bProg = $('.builds-progress i');

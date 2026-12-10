@@ -1,4 +1,4 @@
-# Hem Kamli — Portfolio
+# Hem Kamli - Portfolio
 
 Personal portfolio for Hem Kamli, Software Engineer (Ahmedabad). It's a single static page with scroll-driven 3D scenes built from HTML and CSS 3D transforms, animated with GSAP ScrollTrigger and smoothed with Lenis.
 
