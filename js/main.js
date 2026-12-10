@@ -331,6 +331,71 @@
     flow();
     gsap.from('.builds-head > *', { y: 30, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '#builds', start: 'top 70%' } });
 
+    /* ===== TESTIMONIALS: a lit deck of letters - each one lifts off, turns and is set aside to reveal the next ===== */
+    const letters = $$('.letter');
+    const wIdx = $$('.words-index li');
+    const wStage = $('.words-stage');
+    const wShadow = $('.words-shadow');
+    const wProg = $('.words-progress i');
+    const wProps = letters.map(l => $('.letter-props', l));
+    const wFaces = letters.map(l => $('.letter-face', l));
+    const tints = letters.map(l => l.style.getPropertyValue('--tint'));
+    const ws = { t: 0 };
+    let wActive = -1;
+    const renderWords = () => {
+      letters.forEach((l, i) => {
+        const d = i - ws.t;
+        let x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, o = 1, dim = 0;
+        if (d >= 0) {                                    // waiting in the deck: stacked behind, dimmed, tipped back a little
+          const a = Math.min(d, 2.4);
+          y = -a * (desk ? 30 : 18);
+          z = -a * (desk ? 160 : 110);
+          rx = a * 5;
+          o = 1 - Math.max(0, a - 1.7) * 1.4;
+          dim = Math.min(.72, a * .4);
+        } else {                                         // set aside: lifts toward you, turns and slides off like a page
+          const a = smooth(clamp01(-d));
+          x = -a * (desk ? 560 : 340);
+          y = -a * (desk ? 50 : 30) + a * a * 40;
+          z = Math.sin(a * Math.PI) * 140;
+          ry = -a * 34;
+          rz = -a * 7;
+          o = 1 - smooth(clamp01((-d - .3) / .45));
+        }
+        l.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        l.style.opacity = o.toFixed(3);
+        l.style.visibility = o <= .01 ? 'hidden' : 'visible';
+        wFaces[i].style.setProperty('--dim', dim.toFixed(3));
+        // floating context props only belong to the letter in front
+        const po = clamp01(1 - Math.abs(d) * 2.6);
+        wProps[i].style.opacity = po.toFixed(3);
+        wProps[i].style.transform = `translateZ(${((1 - po) * -60).toFixed(1)}px)`;
+      });
+      const f = ws.t - Math.floor(ws.t);
+      const lift = Math.sin(f * Math.PI);                // shadow spreads and fades while a letter is in the air
+      wShadow.style.transform = `scale(${(1 + lift * .25).toFixed(3)}, ${(1 - lift * .3).toFixed(3)})`;
+      wShadow.style.opacity = (1 - lift * .45).toFixed(3);
+      const idx = Math.max(0, Math.min(letters.length - 1, Math.round(ws.t)));
+      if (idx !== wActive) {
+        wActive = idx;
+        wIdx.forEach((li, i) => li.classList.toggle('is-active', i === idx));
+        wStage.style.setProperty('--tint', tints[idx]);
+      }
+    };
+    const wordsTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#words', start: 'top top', end: () => '+=' + letters.length * 100 + '%', pin: true, scrub: .6, invalidateOnRefresh: true,
+        onUpdate: s => { wProg.style.transform = `scaleX(${s.progress.toFixed(3)})`; }
+      },
+      onUpdate: renderWords
+    });
+    wordsTl.to(ws, { t: 0, duration: .6 });
+    letters.forEach((_, i) => { if (i) wordsTl.to(ws, { t: i, duration: 1, ease: 'power2.inOut' }).to(ws, { t: i, duration: .8 }); });
+    renderWords();
+    // the deck rises off the floor and settles as the section arrives
+    gsap.fromTo('.words-deck', { y: 180, rotationX: 28, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#words', start: 'top bottom', end: 'top top', scrub: 1 } });
+    gsap.from('.words-side > *', { y: 30, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '#words', start: 'top 70%' } });
+
     /* ===== STACK: keyboard tilts toward you, keys rise ===== */
     // tilts toward you and settles nearly square (readable) when the board reaches mid-screen
     gsap.fromTo('.kb', { rotationX: desk ? 62 : 54, rotationZ: -9, y: 60 }, { rotationX: desk ? 26 : 24, rotationZ: 0, y: 0, ease: 'power1.out', scrollTrigger: { trigger: '.kb-stage', start: 'top bottom', end: 'center 55%', scrub: .5 } });
@@ -388,6 +453,19 @@
       c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
     });
   });
+
+  /* ---- testimonial deck: pointer tilt ---- */
+  if (fine) {
+    const wt = $('.words-tilt'), wst = $('.words-stage');
+    const wX = gsap.quickTo(wt, 'rotationX', { duration: .9, ease: 'power3' });
+    const wY = gsap.quickTo(wt, 'rotationY', { duration: .9, ease: 'power3' });
+    wst.addEventListener('pointermove', e => {
+      const r = wst.getBoundingClientRect();
+      wY(((e.clientX - r.left) / r.width - .5) * 12);
+      wX((.5 - (e.clientY - r.top) / r.height) * 8);
+    });
+    wst.addEventListener('pointerleave', () => { wX(0); wY(0); });
+  }
 
   /* ---- active nav link ---- */
   const links = $$('.nav-links a');
