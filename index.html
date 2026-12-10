@@ -210,6 +210,18 @@
 
         <div class="proj-info">
           <article class="proj-detail is-active">
+            <h3>Cloud-Native Infrastructure &amp; Deployment Platform</h3>
+            <p>Designed and implemented a scalable cloud architecture for containerized applications, focusing on high availability, automated deployments and infrastructure reliability.</p>
+            <ul>
+              <li>Deployed containerized microservices using Docker, AWS ECS and ECR.</li>
+              <li>Configured Application Load Balancer and Auto Scaling for traffic distribution and workload management.</li>
+              <li>Implemented CI/CD pipelines with automated builds, deployments, health checks and rollback strategies.</li>
+              <li>Integrated AWS RDS, S3 and Redis for database management, object storage and caching.</li>
+              <li>Configured infrastructure monitoring, centralized logging and performance metrics using CloudWatch, Prometheus and Grafana.</li>
+            </ul>
+            <p class="tags mono">AWS · Docker · ECS · ECR · Terraform · CI/CD · PostgreSQL · Redis · Prometheus · Grafana</p>
+          </article>
+          <article class="proj-detail">
             <h3>B2C OTA Platform</h3>
             <p>Backend for an online travel agency - live hotel and flight inventory from HotelBeds, Mystifly and PKFARE, queried through GraphQL and paid for through Stripe.</p>
             <ul>
@@ -250,11 +262,40 @@
             <p class="tags mono">Node.js · NestJS · Microservices · Redis · PostgreSQL</p>
           </article>
         </div>
-        <div class="proj-count mono"><span class="pc-cur">01</span><span class="pc-line"><i></i></span><span>04</span></div>
+        <div class="proj-count mono"><span class="pc-cur">01</span><span class="pc-line"><i></i></span><span>05</span></div>
       </div>
 
       <div class="ring-stage">
         <div class="ring">
+          <!-- 0 Infra -->
+          <div class="panel" data-slabs="6">
+            <div class="panel-face">
+              <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">ecs / prod-cluster</span></div>
+              <div class="ui ui-infra">
+                <div class="i-pipe mono">
+                  <span class="done">build ✓</span><i></i><span class="done">push · ecr ✓</span><i></i><span class="run">deploy · ecs</span><i></i><span>health check</span><i></i><span class="rb">rollback ready</span>
+                </div>
+                <div class="i-main">
+                  <div class="i-topo">
+                    <div class="i-alb mono">ALB · :443</div>
+                    <div class="i-tasks">
+                      <div><small class="mono">api · task 1</small><em style="--c:62%;--d:0s"></em></div>
+                      <div><small class="mono">api · task 2</small><em style="--c:54%;--d:-.8s"></em></div>
+                      <div><small class="mono">api · task 3</small><em style="--c:71%;--d:-1.6s"></em></div>
+                      <div class="new"><small class="mono">api · task 4</small><em style="--c:38%;--d:-2.4s"></em></div>
+                    </div>
+                    <div class="i-data mono"><span>RDS · postgres</span><span>Redis</span><span>S3</span></div>
+                  </div>
+                  <div class="i-scale">
+                    <small class="mono">auto scaling · desired 4 / max 8</small>
+                    <div class="q-chart"><i style="--h:30%"></i><i style="--h:36%"></i><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:72%"></i><i style="--h:84%"></i><i style="--h:66%"></i><i style="--h:52%"></i></div>
+                  </div>
+                </div>
+                <div class="b-foot mono"><span><i class="g"></i>4/4 targets healthy</span><span>cloudwatch · prometheus · grafana</span></div>
+              </div>
+              <div class="panel-dim"></div><div class="glare"></div>
+            </div>
+          </div>
           <!-- 1 OTA -->
           <div class="panel" data-slabs="6">
             <div class="panel-face">

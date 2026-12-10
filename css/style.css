@@ -258,7 +258,7 @@ html.static .statement .w { opacity: 1; }
 .proj-count { display: flex; align-items: center; gap: 14px; color: var(--muted); }
 .pc-cur { color: var(--text); }
 .pc-line { width: 120px; height: 1px; background: var(--line-2); }
-.pc-line i { display: block; height: 100%; background: var(--amber); transform: scaleX(.25); transform-origin: left; }
+.pc-line i { display: block; height: 100%; background: var(--amber); transform: scaleX(.2); transform-origin: left; }
 
 .ring-stage { position: relative; perspective: 1700px; perspective-origin: 40% 46%; --pw: min(700px, 50vw, 98vh); }
 .ring { position: absolute; left: 44%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; }
@@ -326,6 +326,30 @@ html.static .statement .w { opacity: 1; }
 .s-toast { margin-top: auto; display: flex; align-items: center; gap: 1cqw; padding: 1cqw 1.2cqw; border-radius: 1cqw; background: #221d27; border: 1px solid var(--line-2); font-size: 1.15cqw; }
 .ping { width: 1cqw; height: 1cqw; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 0 rgba(122, 168, 255, .6); animation: ping 1.8s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(122, 168, 255, .6); } 100% { box-shadow: 0 0 0 1.4cqw rgba(122, 168, 255, 0); } }
+
+/* Infra */
+.i-pipe { display: flex; align-items: center; gap: .8cqw; font-size: 1cqw; color: var(--muted); }
+.i-pipe span { padding: .6cqw 1.1cqw; border-radius: 99px; border: 1px solid var(--line-2); white-space: nowrap; }
+.i-pipe i { flex: 1; height: 1px; background: var(--line-2); }
+.i-pipe .done { color: var(--green); border-color: rgba(143, 220, 174, .35); }
+.i-pipe .run { color: #1a130b; background: var(--amber); border-color: transparent; animation: run 1.6s ease-in-out infinite alternate; }
+.i-pipe .rb { color: var(--blue); border-style: dashed; }
+@keyframes run { 0% { opacity: .7; } 100% { opacity: 1; } }
+.i-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.4cqw; }
+.i-topo { display: flex; flex-direction: column; gap: 1cqw; padding: 1.3cqw; border-radius: 1.1cqw; background: rgba(255, 255, 255, .025); border: 1px solid var(--line); }
+.i-alb { align-self: center; padding: .7cqw 1.6cqw; border-radius: .9cqw; background: rgba(122, 168, 255, .12); color: var(--blue); font-size: 1.1cqw; }
+.i-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw; }
+.i-tasks div { display: grid; gap: .6cqw; padding: .9cqw 1cqw; border-radius: .9cqw; background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
+.i-tasks .new { border-color: rgba(240, 180, 108, .45); background: rgba(240, 180, 108, .07); }
+.i-tasks small { font-size: .9cqw; }
+.i-tasks em { display: block; height: .55cqw; border-radius: 99px; background: rgba(255, 255, 255, .07); position: relative; overflow: hidden; }
+.i-tasks em::after { content: ''; position: absolute; inset: 0; width: var(--c); background: var(--green); transform-origin: left; animation: load 3.2s var(--ease) infinite alternate; animation-delay: var(--d); }
+@keyframes load { 0% { transform: scaleX(.7); } 100% { transform: scaleX(1); } }
+.i-data { margin-top: auto; display: flex; gap: .7cqw; font-size: .95cqw; }
+.i-data span { flex: 1; text-align: center; padding: .6cqw; border-radius: .8cqw; border: 1px solid var(--line-2); color: var(--muted); }
+.i-scale { display: flex; flex-direction: column; gap: 1cqw; min-height: 0; }
+.i-scale small { font-size: .95cqw; }
+.i-scale .q-chart { flex: 1; min-height: 0; }
 
 /* B2B */
 .b-filters { display: flex; gap: .8cqw; font-size: 1cqw; }
