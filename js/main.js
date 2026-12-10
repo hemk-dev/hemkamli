@@ -373,7 +373,7 @@
       });
       const f = ws.t - Math.floor(ws.t);
       const lift = Math.sin(f * Math.PI);                // shadow spreads and fades while a letter is in the air
-      wShadow.style.transform = `scale(${(1 + lift * .25).toFixed(3)}, ${(1 - lift * .3).toFixed(3)})`;
+      wShadow.style.scale = `${(1 + lift * .25).toFixed(3)} ${(1 - lift * .3).toFixed(3)}`;
       wShadow.style.opacity = (1 - lift * .45).toFixed(3);
       const idx = Math.max(0, Math.min(letters.length - 1, Math.round(ws.t)));
       if (idx !== wActive) {

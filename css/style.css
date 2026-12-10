@@ -447,8 +447,9 @@ html.static .builds-progress { display: none; }
 .prop small { font-size: 10px; color: var(--muted); }
 .prop b { font-weight: 600; }
 .prop .ok { color: var(--green); margin-right: 4px; font-size: 10px; }
-.prop.p1 { right: -7%; top: -30px; transform: translateZ(90px); }
-.prop.p2 { left: -9%; bottom: 18%; transform: translateZ(140px); animation-delay: -2.4s; flex-direction: row; align-items: center; gap: 10px; }
+.prop.p1 { left: -7%; top: -30px; transform: translateZ(90px); }
+.prop.p2 { right: -8%; bottom: -26px; transform: translateZ(140px); animation-delay: -2.4s; flex-direction: row; align-items: center; gap: 10px; }
+.prop.p2 > span:last-child { display: grid; gap: 3px; }
 .prop-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 0 0 color-mix(in srgb, var(--tint) 60%, transparent); animation: ring 2s ease-out infinite; }
 .prop-flow { flex-direction: row; align-items: center; gap: 10px; }
 .prop-flow i, .prop-nodes i { font-style: normal; color: var(--amber); opacity: .8; font-size: 12px; }
@@ -459,7 +460,8 @@ html.static .builds-progress { display: none; }
 @keyframes bob { 0% { translate: 0 0; } 100% { translate: 0 -10px; } }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tint) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
 
-.words-shadow { position: absolute; left: 50%; bottom: 7%; width: calc(var(--lw) * .9); height: 60px; margin-left: calc(var(--lw) * -.45); pointer-events: none;
+.words-tilt { position: relative; }
+.words-shadow { position: absolute; left: 6%; right: 6%; top: calc(100% + 30px); height: 64px; pointer-events: none; transform: translateZ(-80px);
   background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .8), transparent 70%); }
 .words-progress { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 26px; height: 1px; background: var(--line); }
 .words-progress i { display: block; height: 100%; background: var(--accent-grad); transform: scaleX(0); transform-origin: left; }
@@ -626,7 +628,7 @@ html.static .slab { display: none; }
   .letter-by { margin-top: 16px; padding-top: 14px; }
   .letter-av { width: 38px; height: 38px; font-size: 12px; }
   .prop { font-size: 11px; padding: 8px 10px; }
-  .prop.p1 { right: -2%; top: -26px; }
+  .prop.p1 { left: 0; top: -26px; }
   .prop.p2 { display: none; }
   html.static .words-sub { display: block; }
 
