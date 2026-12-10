@@ -337,7 +337,7 @@
     const wStage = $('.words-stage');
     const wShadow = $('.words-shadow');
     const wProg = $('.words-progress i');
-    const wProps = letters.map(l => $('.letter-props', l));
+    const wProps = letters.map(l => $$('.prop', l));
     const wFaces = letters.map(l => $('.letter-face', l));
     const tints = letters.map(l => l.style.getPropertyValue('--tint'));
     const ws = { t: 0 };
@@ -367,9 +367,13 @@
         l.style.visibility = o <= .01 ? 'hidden' : 'visible';
         wFaces[i].style.setProperty('--dim', dim.toFixed(3));
         // floating context props only belong to the letter in front
-        const po = clamp01(1 - Math.abs(d) * 2.6);
-        wProps[i].style.opacity = po.toFixed(3);
-        wProps[i].style.transform = `translateZ(${((1 - po) * -60).toFixed(1)}px)`;
+        // (opacity goes on each prop, never on the 3D container, so they keep their depth in front of the letter)
+        const po = clamp01(1 - Math.abs(d) * 3);
+        wProps[i].forEach((p, k) => {
+          p.style.opacity = po.toFixed(3);
+          p.style.visibility = po <= .01 ? 'hidden' : 'visible';
+          p.style.scale = (.9 + po * .1).toFixed(3);
+        });
       });
       const f = ws.t - Math.floor(ws.t);
       const lift = Math.sin(f * Math.PI);                // shadow spreads and fades while a letter is in the air
@@ -389,8 +393,8 @@
       },
       onUpdate: renderWords
     });
-    wordsTl.to(ws, { t: 0, duration: .6 });
-    letters.forEach((_, i) => { if (i) wordsTl.to(ws, { t: i, duration: 1, ease: 'power2.inOut' }).to(ws, { t: i, duration: .8 }); });
+    wordsTl.to(ws, { t: 0, duration: .9 });
+    letters.forEach((_, i) => { if (i) wordsTl.to(ws, { t: i, duration: 1, ease: 'power2.inOut' }).to(ws, { t: i, duration: 1.1 }); });
     renderWords();
     // the deck rises off the floor and settles as the section arrives
     gsap.fromTo('.words-deck', { y: 180, rotationX: 28, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#words', start: 'top bottom', end: 'top top', scrub: 1 } });
