@@ -447,7 +447,7 @@ html.static .builds-progress { display: none; }
 .prop small { font-size: 10px; color: var(--muted); }
 .prop b { font-weight: 600; }
 .prop .ok { color: var(--green); margin-right: 4px; font-size: 10px; }
-.prop.p1 { left: -11%; top: 34%; transform: translateZ(90px); }
+.prop.p1 { right: calc(100% - 22px); top: 30%; transform: translateZ(90px); }
 .prop.p2 { right: -8%; bottom: -26px; transform: translateZ(140px); animation-delay: -2.4s; flex-direction: row; align-items: center; gap: 10px; }
 .prop.p2 > span:last-child { display: grid; gap: 3px; }
 .prop-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 0 0 color-mix(in srgb, var(--tint) 60%, transparent); animation: ring 2s ease-out infinite; }
